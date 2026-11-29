@@ -9,6 +9,8 @@
  *        php -S 127.0.0.1:8089
  *   2. In another terminal (same DB_NAME):
  *        php tools/build-admin-demo.php http://127.0.0.1:8089
+ *   Set DEMO_ADMIN_PASS (env) to the password visitors must type on the demo login page
+ *   (username: admin). Only a SHA-256 hash of it is written to the HTML.
  *
  * WARNING: the demo database is emptied and refilled every time this script runs.
  */
@@ -228,6 +230,15 @@ function rrmdir(string $dir): void
 rrmdir($out);
 mkdir($out, 0755, true);
 
+$demoPass = (string) getenv('DEMO_ADMIN_PASS');
+if (strlen($demoPass) < 8) {
+    fwrite(STDERR, "Set DEMO_ADMIN_PASS (min. 8 characters) – the password for the demo login page.\n");
+    exit(1);
+}
+$demoHash = hash('sha256', 'admin:' . $demoPass);
+// Every demo admin page (except login) sends visitors without a demo login back to the login page
+$guard = '<script>try{if(sessionStorage.getItem("oo-demo-admin")!=="1"){location.replace("login.html")}}catch(e){location.replace("login.html")}</script>';
+
 $banner = '<div class="demo-banner" role="note"><i class="bi bi-info-circle"></i> Admin panel demo with sample data – saving changes works only in the full PHP version.</div>';
 foreach ($pages as $file => $html) {
     // admin links -> static files (links that were not crawled fall back to the main page)
@@ -242,15 +253,14 @@ foreach ($pages as $file => $html) {
     // links to the public website
     $html = str_replace('href="../"', 'href="../index.html"', $html);
     $html = preg_replace('~<input type="hidden" name="csrf" value="[^"]*">~', '', $html);
+    $html = str_replace('action="logout.php"', 'action="#" data-demo-logout="1"', $html);
     $html = preg_replace('~\baction="[^"]*\.php[^"]*"~', 'action="#"', $html);
 
     if ($file === 'login.html') {
-        // Demo login: any click on "Sign in" opens the dashboard
-        $html = str_replace('<form method="post" class="form">', '<form method="post" class="form" data-demo-go="index.html">', $html);
-        $html = str_replace('name="username" required', 'name="username" required value="demo"', $html);
-        $html = str_replace(' value="demo" autofocus autocomplete="username" value=""', ' value="demo" autocomplete="username"', $html);
-        $html = str_replace('<input type="password" name="password" required', '<input type="password" name="password" value="demo-preview"', $html);
-        $html = str_replace('<p class="muted">Sign in to manage', '<div class="alert alert-info">Demo: just click <b>Sign in</b> – no password needed.</div><p class="muted">Sign in to manage', $html);
+        // Demo login: username + password are checked in the browser (hash only)
+        $html = str_replace('<form method="post" class="form">', '<form method="post" class="form" data-demo-login="' . $demoHash . '" data-demo-go="index.html">', $html);
+    } else {
+        $html = preg_replace('~(<head[^>]*>)~', '$1' . $guard, $html, 1);
     }
     $html = preg_replace('~(<body[^>]*>)~', '$1' . "\n" . $banner, $html, 1);
     $html = str_replace('</body>', '<script src="../assets/js/demo.js"></script>' . "\n</body>", $html);

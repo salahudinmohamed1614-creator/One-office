@@ -3,8 +3,7 @@ declare(strict_types=1);
 require __DIR__ . '/includes/auth.php';
 db_or_fail();
 
-// Already signed in: show who is signed in instead of jumping straight to the dashboard
-$signedIn = is_logged_in();
+// The login page ALWAYS asks for username + password (an open session never skips it).
 
 const MAX_ATTEMPTS = 5;
 const LOCK_MINUTES = 15;
@@ -18,7 +17,7 @@ $stmt = $pdo->prepare('SELECT COUNT(*) FROM login_attempts WHERE ip = ? AND atte
 $stmt->execute([$ip]);
 $attempts = (int) $stmt->fetchColumn();
 
-if (!$signedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim((string) ($_POST['username'] ?? ''));
     $password = (string) ($_POST['password'] ?? '');
 
@@ -68,14 +67,6 @@ if (!$signedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
 <main class="auth-card">
   <div class="auth-logo"><img src="<?= e(admin_asset_url('img/logo.png')) ?>" alt="<?= e(setting('site_name', 'ONE OFFICE')) ?>"></div>
   <h1>Admin login</h1>
-  <?php if ($signedIn): ?>
-    <div class="alert alert-info">You are already signed in as <strong><?= e($_SESSION['admin_name'] ?? 'admin') ?></strong>.</div>
-    <a class="btn btn-primary btn-block" href="index.php"><i class="bi bi-speedometer2"></i> Go to dashboard</a>
-    <form method="post" action="logout.php" style="margin-top:.75rem">
-      <?= csrf_field() ?>
-      <button class="btn btn-ghost btn-block" type="submit"><i class="bi bi-box-arrow-left"></i> Log out (sign in as someone else)</button>
-    </form>
-  <?php else: ?>
   <p class="muted">Sign in to manage requests, services and the website.</p>
   <?php if ($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
   <?php foreach (take_flashes() as $f): ?><div class="alert alert-<?= e($f['type']) ?>"><?= e($f['message']) ?></div><?php endforeach; ?>
@@ -85,7 +76,6 @@ if (!$signedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
     <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
     <button class="btn btn-primary btn-block" type="submit"><i class="bi bi-box-arrow-in-right"></i> Sign in</button>
   </form>
-  <?php endif; ?>
   <a class="back" href="../"><i class="bi bi-arrow-left"></i> Back to website</a>
 </main>
 </body>

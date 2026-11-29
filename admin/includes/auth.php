@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/../../includes/bootstrap.php';
 
-const ADMIN_SESSION_TIMEOUT = 7200; // 2 hours of inactivity
+const ADMIN_SESSION_TIMEOUT = 1800; // 30 minutes of inactivity
 
 function is_logged_in(): bool
 {

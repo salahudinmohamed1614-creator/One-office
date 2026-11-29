@@ -6,6 +6,7 @@ Hal Xafiis – Adeegyo Badan. Website (PHP + MySQL + HTML/CSS/JS) oo leh admin p
 **Admin panel demo (xog tijaabo ah):** https://salahudinmohamed1614-creator.github.io/One-office/admin/login.html · dashboard: https://salahudinmohamed1614-creator.github.io/One-office/admin/index.html
 **Backend (dhab ah):** `http://localhost/oneoffice/admin/` (XAMPP) · code: [`admin/`](admin/)
 Demo-gu waa HTML taagan (`docs/`): foomamka, tracking-ka iyo kaydinta admin-ka waxay ku shaqeeyaan nooca PHP oo keliya.
+Admin demo-gu wuxuu u baahan yahay username `admin` iyo password-ka demo-ga (lama qoro GitHub; HTML-ka waxaa ku jira hash keliya). Dhis: `$env:DEMO_ADMIN_PASS='...'` kadib `build-admin-demo.php`.
 Xogta admin demo-ga waa been-abuur (database gaar ah `one_office_demo`), xog macmiil oo dhab ah ma galayso GitHub.
 
 Dib u dhis demo-ga:
