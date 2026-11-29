@@ -70,7 +70,7 @@ site_header('Track Request', 'track', 'Follow the status of your request with yo
 
   <section class="section tight">
     <div class="container track-wrap">
-      <form class="contact-form track-form" method="post" action="track.php">
+      <form class="contact-form track-form" method="post" action="track">
         <?php if ($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
         <div class="row-2">
           <label>Tracking Number *<input type="text" name="no" required maxlength="20" value="<?= e($no) ?>" placeholder="OO-261126-AB12" autocomplete="off" class="mono"></label>
@@ -148,7 +148,7 @@ site_header('Track Request', 'track', 'Follow the status of your request with yo
         <div class="side-card">
           <h3><i class="bi bi-question-circle"></i> Don’t have a Tracking Number?</h3>
           <p class="muted small">You receive a Tracking Number when you submit a request. If you lost it, contact us with your name and phone number.</p>
-          <?php if (setting('requests_enabled', '1') === '1'): ?><a href="request.php" class="link-arrow">Request a new service <i class="bi bi-arrow-right"></i></a><?php endif; ?>
+          <?php if (setting('requests_enabled', '1') === '1'): ?><a href="request" class="link-arrow">Request a new service <i class="bi bi-arrow-right"></i></a><?php endif; ?>
         </div>
       </div>
       <?php endif; ?>

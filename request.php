@@ -38,7 +38,7 @@ if ($enabled && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Your session expired. Please try again.';
     } elseif (!empty($_POST['website'])) {
         // Honeypot filled in: a bot. Pretend nothing happened.
-        redirect('request.php');
+        redirect('request');
     } else {
         if (isset($_SESSION['last_request']) && time() - (int) $_SESSION['last_request'] < 60) {
             $errors[] = 'Please wait one minute before sending another request.';
@@ -93,7 +93,7 @@ if ($enabled && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $_SESSION['last_request'] = time();
             $_SESSION['request_done'] = ['no' => $no, 'service' => $svc['title'], 'name' => $data['full_name']];
-            redirect('request.php?done=1');
+            redirect('request?done=1');
         } catch (Throwable $ex) {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
@@ -126,7 +126,7 @@ site_header('Request a Service', 'request', 'Request a government service and re
         <div class="tracking-no" id="trackNo"><?= e($done['no']) ?></div>
         <div class="done-actions">
           <button type="button" class="btn btn-ghost" data-copy="#trackNo"><i class="bi bi-clipboard"></i> <span>Copy</span></button>
-          <a class="btn btn-primary" href="track.php?no=<?= e(rawurlencode($done['no'])) ?>"><i class="bi bi-search"></i> Track this request</a>
+          <a class="btn btn-primary" href="track?no=<?= e(rawurlencode($done['no'])) ?>"><i class="bi bi-search"></i> Track this request</a>
         </div>
         <div class="note"><i class="bi bi-info-circle-fill"></i><p>Keep this number safe. To track your request you need the Tracking Number and the phone number you used.</p></div>
       </div>
@@ -134,10 +134,10 @@ site_header('Request a Service', 'request', 'Request a government service and re
       <div class="done-card">
         <div class="done-icon muted-icon"><i class="bi bi-pause-circle"></i></div>
         <p>Online requests are currently closed. Please contact us or visit our office.</p>
-        <a class="btn btn-primary" href="contact.php">Contact us</a>
+        <a class="btn btn-primary" href="contact">Contact us</a>
       </div>
     <?php else: ?>
-      <form class="contact-form request-form" method="post" action="request.php" novalidate data-validate>
+      <form class="contact-form request-form" method="post" action="request" novalidate data-validate>
         <?= csrf_field() ?>
         <?php if ($errors): ?>
           <div class="alert alert-error"><ul class="plain"><?php foreach ($errors as $er): ?><li><?= e($er) ?></li><?php endforeach; ?></ul></div>

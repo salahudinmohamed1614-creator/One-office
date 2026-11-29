@@ -39,11 +39,11 @@ function site_header(string $title, string $active = '', string $description = '
 {
     $siteName = setting('site_name', 'ONE OFFICE');
     $nav = [
-        'home'     => ['index.php', 'Home'],
-        'about'    => ['about.php', 'About'],
-        'services' => ['services.php', 'Services'],
-        'track'    => ['track.php', 'Track Request'],
-        'contact'  => ['contact.php', 'Contact'],
+        'home'     => ['./', 'Home'],
+        'about'    => ['about', 'About'],
+        'services' => ['services', 'Services'],
+        'track'    => ['track', 'Track Request'],
+        'contact'  => ['contact', 'Contact'],
     ];
     $requestsOn = setting('requests_enabled', '1') === '1';
     ?><!doctype html>
@@ -80,15 +80,16 @@ function site_header(string $title, string $active = '', string $description = '
 </div>
 <header class="nav" id="top">
   <div class="container nav-inner">
-    <a href="index.php" class="logo" aria-label="<?= e($siteName) ?> – home">
+    <a href="./" class="logo" aria-label="<?= e($siteName) ?> – home">
       <img src="<?= e(asset('img/logo.png')) ?>" alt="<?= e($siteName) ?>" width="886" height="256">
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <?php foreach ($nav as $key => [$href, $label]): ?>
         <a href="<?= e($href) ?>" class="<?= $active === $key ? 'active' : '' ?>"<?= $active === $key ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
       <?php endforeach; ?>
+      <a href="admin/" class="nav-login" rel="nofollow"><i class="bi bi-person-circle"></i> Login</a>
       <?php if ($requestsOn): ?>
-        <a href="request.php" class="btn btn-accent btn-sm nav-cta"><i class="bi bi-send"></i> Request a Service</a>
+        <a href="request" class="btn btn-accent btn-sm nav-cta"><i class="bi bi-send"></i> Request a Service</a>
       <?php endif; ?>
     </nav>
     <div class="nav-actions">
@@ -121,7 +122,7 @@ function site_footer(): void
 <footer class="footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a href="index.php" class="footer-logo"><img src="<?= e(asset('img/logo.png')) ?>" alt="<?= e($siteName) ?>" loading="lazy"></a>
+      <a href="./" class="footer-logo"><img src="<?= e(asset('img/logo.png')) ?>" alt="<?= e($siteName) ?>" loading="lazy"></a>
       <p class="muted"><?= e(setting('footer_text')) ?></p>
       <p class="footer-quote">“One Office, Always at Your Service.”</p>
       <?php if ($socials): ?>
@@ -135,17 +136,17 @@ function site_footer(): void
     <div>
       <h4>Services</h4>
       <?php foreach (site_categories() as $c): ?>
-        <a href="services.php#cat-<?= (int) $c['id'] ?>"><?= e($c['title']) ?></a>
+        <a href="services#cat-<?= (int) $c['id'] ?>"><?= e($c['title']) ?></a>
       <?php endforeach; ?>
     </div>
     <div>
       <h4>Quick links</h4>
-      <a href="about.php">About us</a>
-      <a href="services.php">All services</a>
-      <?php if (setting('requests_enabled', '1') === '1'): ?><a href="request.php">Request a service</a><?php endif; ?>
-      <a href="track.php">Track a request</a>
-      <a href="index.php#faq">FAQ</a>
-      <a href="contact.php">Contact us</a>
+      <a href="about">About us</a>
+      <a href="services">All services</a>
+      <?php if (setting('requests_enabled', '1') === '1'): ?><a href="request">Request a service</a><?php endif; ?>
+      <a href="track">Track a request</a>
+      <a href="./#faq">FAQ</a>
+      <a href="contact">Contact us</a>
     </div>
     <div>
       <h4>Contact us</h4>

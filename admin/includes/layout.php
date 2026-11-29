@@ -64,7 +64,7 @@ function admin_header(string $title, string $active = ''): void
     <?php endforeach; ?>
   </nav>
   <div class="sidebar-foot">
-    <a href="../index.php" target="_blank"><i class="bi bi-box-arrow-up-right"></i><span>View website</span></a>
+    <a href="../" target="_blank"><i class="bi bi-box-arrow-up-right"></i><span>View website</span></a>
     <form method="post" action="logout.php"><?= csrf_field() ?><button type="submit"><i class="bi bi-box-arrow-left"></i><span>Log out</span></button></form>
   </div>
 </aside>

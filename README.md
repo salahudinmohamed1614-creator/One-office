@@ -42,6 +42,15 @@ Heerarka codsiga: Received → Preparing → (Action needed) → Submitted to in
 2. Hubi `config.php` (default: `root`, password madhan, DB `one_office`)
 3. Fur `http://localhost/oneoffice/install.php`, samee akoonka admin-ka, kadibna **tirtir `install.php`**
 
+## Link-yo nadiif ah (clean URLs)
+Bogaggu waxay ku furmaan `.php` la'aan: `/about`, `/services`, `/contact`, `/admin/`. `.htaccess` (mod_rewrite) ayaa sameeya; link-yada hore ee `about.php` waxay u leexanayaan `/about`.
+Tijaabo maxalli ah oo aan Apache ahayn: `php -S 127.0.0.1:8088 tools/router.php`
+
+## Sawirrada
+- `assets/img/hero.jpg`: Muqdisho, sawir Abdullahi Mohamud ([Unsplash](https://unsplash.com/photos/XzWkVZKqU0M))
+- `assets/img/about.jpg`: kooxda shirka ([Unsplash](https://unsplash.com/photos/AekHsx1SxXQ))
+Labadaba waxaa lagu bixiyay Unsplash License (bilaash). Waxaad ku beddeli kartaa sawirro adiga kuu gaar ah: Admin → Site settings → Website images.
+
 ## Online (cPanel)
 Eeg [DEPLOY-CPANEL.md](DEPLOY-CPANEL.md): PHP 8.1+, database, upload zip, `config.php`, `install.php`.
 

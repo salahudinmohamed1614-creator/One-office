@@ -59,15 +59,15 @@ site_header('', 'home');
         <p class="slogan"><?= e(setting('slogan', 'One Office – Many Services')) ?></p>
         <p class="lead"><?= e(setting('hero_text')) ?></p>
         <div class="hero-cta">
-          <?php if ($requestsOn): ?><a href="request.php" class="btn btn-accent">Request a service <i class="bi bi-arrow-right"></i></a><?php endif; ?>
-          <a href="services.php" class="btn btn-ghost"><i class="bi bi-grid"></i> View services</a>
+          <?php if ($requestsOn): ?><a href="request" class="btn btn-accent">Request a service <i class="bi bi-arrow-right"></i></a><?php endif; ?>
+          <a href="services" class="btn btn-ghost"><i class="bi bi-grid"></i> View services</a>
         </div>
         <ul class="values-line" aria-label="Our values">
           <li>Simple</li><li>Fast</li><li>Reliable</li><li>People-Centered</li>
         </ul>
       </div>
       <div class="hero-visual reveal" aria-hidden="true">
-        <div class="hero-photo"><img src="<?= e(site_image('hero_image', 'hero.svg')) ?>" alt="ONE OFFICE service center" width="600" height="480"></div>
+        <div class="hero-photo"><img src="<?= e(site_image('hero_image', 'hero.jpg')) ?>" alt="ONE OFFICE service center" width="600" height="480"></div>
         <div class="float-card fc-1"><i class="bi bi-bank"></i><div><b>Government Services</b><small>All in one place</small></div></div>
         <div class="float-card fc-2"><i class="bi bi-upc-scan"></i><div><b>One Tracking Number</b><small>Follow your request</small></div></div>
         <div class="float-card fc-3"><i class="bi bi-headset"></i><div><b>One Customer Service</b><small>One point of contact</small></div></div>
@@ -75,7 +75,7 @@ site_header('', 'home');
     </div>
 
     <div class="container">
-      <form class="track-bar reveal" action="track.php" method="get">
+      <form class="track-bar reveal" action="track" method="get">
         <div class="track-bar-label"><i class="bi bi-search"></i><div><b>Track your request</b><small>Enter your Tracking Number</small></div></div>
         <input type="text" name="no" placeholder="e.g. OO-261126-AB12" maxlength="20" aria-label="Tracking number" autocomplete="off">
         <button class="btn btn-primary" type="submit">Track <i class="bi bi-arrow-right"></i></button>
@@ -101,10 +101,10 @@ site_header('', 'home');
         <?php if (setting('disclaimer') !== ''): ?>
           <div class="note"><i class="bi bi-info-circle-fill"></i><p><?= e(setting('disclaimer')) ?></p></div>
         <?php endif; ?>
-        <a href="about.php" class="link-arrow">Learn more about us <i class="bi bi-arrow-right"></i></a>
+        <a href="about" class="link-arrow">Learn more about us <i class="bi bi-arrow-right"></i></a>
       </div>
       <div class="about-visual reveal">
-        <div class="about-photo"><img src="<?= e(site_image('about_image', 'about.svg')) ?>" alt="The ONE OFFICE team helping customers" width="600" height="400" loading="lazy"></div>
+        <div class="about-photo"><img src="<?= e(site_image('about_image', 'about.jpg')) ?>" alt="The ONE OFFICE team helping customers" width="600" height="400" loading="lazy"></div>
         <div class="tile t1"><i class="bi bi-people"></i><span>Citizens</span><small>Education, civil, passport</small></div>
         <div class="tile t2"><i class="bi bi-buildings"></i><span>Businesses</span><small>Registration, licenses, tax</small></div>
         <div class="tile t3"><i class="bi bi-globe-americas"></i><span>Diaspora</span><small>Served from anywhere</small></div>
@@ -123,7 +123,7 @@ site_header('', 'home');
       </div>
       <div class="grid cat-grid">
         <?php foreach ($categories as $c): $list = $byCat[(int) $c['id']] ?? []; ?>
-          <a class="cat-card reveal" href="services.php#cat-<?= (int) $c['id'] ?>">
+          <a class="cat-card reveal" href="services#cat-<?= (int) $c['id'] ?>">
             <div class="cat-top">
               <div class="card-icon"><i class="bi <?= e(safe_icon($c['icon'])) ?>"></i></div>
               <span class="count-chip"><?= count($list) ?> services</span>
@@ -195,7 +195,7 @@ site_header('', 'home');
           </article>
         <?php endforeach; ?>
       </div>
-      <div class="center reveal"><a href="services.php#cat-<?= $advisoryId ?>" class="btn btn-ghost">More details <i class="bi bi-arrow-right"></i></a></div>
+      <div class="center reveal"><a href="services#cat-<?= $advisoryId ?>" class="btn btn-ghost">More details <i class="bi bi-arrow-right"></i></a></div>
     </div>
   </section>
   <?php endif; ?>
@@ -226,8 +226,8 @@ site_header('', 'home');
         <p>Certificates, court and civil documents, business registration, Somali Visa and document delivery – without having to travel.</p>
       </div>
       <div class="cta-actions">
-        <?php if ($requestsOn): ?><a href="request.php?type=diaspora" class="btn btn-white">Request now <i class="bi bi-arrow-right"></i></a><?php endif; ?>
-        <a href="services.php#cat-<?= $diasporaId ?>" class="btn btn-outline-white">Diaspora services</a>
+        <?php if ($requestsOn): ?><a href="request?type=diaspora" class="btn btn-white">Request now <i class="bi bi-arrow-right"></i></a><?php endif; ?>
+        <a href="services#cat-<?= $diasporaId ?>" class="btn btn-outline-white">Diaspora services</a>
       </div>
     </div>
   </section>
@@ -290,7 +290,7 @@ site_header('', 'home');
         </div>
         <div class="contact-cta-actions">
           <?php if (setting('phone') !== ''): ?><a class="btn btn-ghost" href="tel:<?= e(preg_replace('/[^0-9+]/', '', setting('phone'))) ?>"><i class="bi bi-telephone"></i> <?= e(setting('phone')) ?></a><?php endif; ?>
-          <a class="btn btn-primary" href="contact.php">Contact us <i class="bi bi-arrow-right"></i></a>
+          <a class="btn btn-primary" href="contact">Contact us <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
     </div>

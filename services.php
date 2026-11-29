@@ -34,7 +34,7 @@ site_header('Services', 'services', 'All ONE OFFICE services: companies, educati
   </section>
 
   <div class="container svc-page">
-    <p class="empty-search" id="svcEmpty" hidden><i class="bi bi-search"></i> No service found. Try another word or <a href="contact.php">contact us</a>.</p>
+    <p class="empty-search" id="svcEmpty" hidden><i class="bi bi-search"></i> No service found. Try another word or <a href="contact">contact us</a>.</p>
     <?php foreach ($categories as $c): $list = $byCat[(int) $c['id']] ?? []; if (!$list) continue; ?>
       <section class="svc-cat" id="cat-<?= (int) $c['id'] ?>" data-cat>
         <header class="svc-cat-head reveal">
@@ -54,7 +54,7 @@ site_header('Services', 'services', 'All ONE OFFICE services: companies, educati
                 <ul class="svc-items"><?php foreach (preg_split('/\r?\n/', (string) $s['items']) as $it): if (trim($it) === '') continue; ?><li><i class="bi bi-check2"></i> <?= e(trim($it)) ?></li><?php endforeach; ?></ul>
               <?php endif; ?>
               <?php if ($requestsOn): ?>
-                <a class="svc-btn" href="request.php?service=<?= (int) $s['id'] ?>">Request this service <i class="bi bi-arrow-right"></i></a>
+                <a class="svc-btn" href="request?service=<?= (int) $s['id'] ?>">Request this service <i class="bi bi-arrow-right"></i></a>
               <?php endif; ?>
             </article>
           <?php endforeach; ?>
@@ -68,8 +68,8 @@ site_header('Services', 'services', 'All ONE OFFICE services: companies, educati
         <p>If it isn’t on the list, contact us – we’ll tell you how we can help.</p>
       </div>
       <div class="cta-actions">
-        <?php if ($requestsOn): ?><a href="request.php" class="btn btn-white">Request a service <i class="bi bi-arrow-right"></i></a><?php endif; ?>
-        <a href="contact.php" class="btn btn-outline-white">Contact us</a>
+        <?php if ($requestsOn): ?><a href="request" class="btn btn-white">Request a service <i class="bi bi-arrow-right"></i></a><?php endif; ?>
+        <a href="contact" class="btn btn-outline-white">Contact us</a>
       </div>
     </div>
   </div>

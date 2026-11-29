@@ -240,7 +240,7 @@ foreach ($pages as $file => $html) {
         return $l[1] . '="' . $f . ($l[4] ?? '') . '"';
     }, $html);
     // links to the public website
-    $html = preg_replace('~href="\.\./(index|about|services|request|track|contact)\.php~', 'href="../$1.html', $html);
+    $html = str_replace('href="../"', 'href="../index.html"', $html);
     $html = preg_replace('~<input type="hidden" name="csrf" value="[^"]*">~', '', $html);
     $html = preg_replace('~\baction="[^"]*\.php[^"]*"~', 'action="#"', $html);
 

@@ -7,3 +7,22 @@ DirectoryIndex index.php
     Require all denied
 </FilesMatch>
 RedirectMatch 403 ^.*/(includes|database|admin/includes)/.*$
+
+# Clean URLs: /about instead of /about.php (works in a sub-folder too)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Private folders are never served
+    RewriteRule (^|/)(includes|database)(/|$) - [F,L]
+
+    # Old links: /index.php -> /   and   /about.php -> /about  (only normal page visits)
+    RewriteCond %{THE_REQUEST} ^GET\s([^?\s]*/)index\.php[?\s] [NC]
+    RewriteRule ^ %1 [R=301,L,NE]
+    RewriteCond %{THE_REQUEST} ^GET\s([^?\s]+)\.php[?\s] [NC]
+    RewriteRule ^ %1 [R=301,L,NE]
+
+    # /about -> about.php (when that PHP file exists)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}\.php -f
+    RewriteRule ^([^.]+)$ $1.php [L]
+</IfModule>

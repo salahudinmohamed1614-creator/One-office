@@ -78,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
     <button class="btn btn-primary btn-block" type="submit"><i class="bi bi-box-arrow-in-right"></i> Sign in</button>
   </form>
-  <a class="back" href="../index.php"><i class="bi bi-arrow-left"></i> Back to website</a>
+  <a class="back" href="../"><i class="bi bi-arrow-left"></i> Back to website</a>
 </main>
 </body>
 </html>

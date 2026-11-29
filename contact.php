@@ -23,7 +23,7 @@ function respond(bool $ok, string $message, bool $isAjax, array $old = []): neve
     if (!$ok) {
         $_SESSION['contact_old'] = $old;
     }
-    redirect('contact.php#contact-form');
+    redirect('contact#contact-form');
 }
 
 /* ================= POST: save the message ================= */
@@ -131,7 +131,7 @@ site_header('Contact us', 'contact', 'Contact ONE OFFICE – phone, email, addre
       </div>
 
       <div class="contact-grid contact-page-grid" id="contact-form">
-        <form class="contact-form reveal" id="contactForm" method="post" action="contact.php" novalidate>
+        <form class="contact-form reveal" id="contactForm" method="post" action="contact" novalidate>
           <h2 class="form-title">Send us a message</h2>
           <p class="muted small">We usually reply within one working day.</p>
           <?= csrf_field() ?>
@@ -166,10 +166,10 @@ site_header('Contact us', 'contact', 'Contact ONE OFFICE – phone, email, addre
           <div class="side-card reveal">
             <h3><i class="bi bi-lightning-charge"></i> Looking for something quick?</h3>
             <ul class="quick-links">
-              <?php if ($requestsOn): ?><li><a href="request.php"><i class="bi bi-send"></i> Request a service <i class="bi bi-arrow-right"></i></a></li><?php endif; ?>
-              <li><a href="track.php"><i class="bi bi-search"></i> Track your request <i class="bi bi-arrow-right"></i></a></li>
-              <li><a href="services.php"><i class="bi bi-grid"></i> Browse all services <i class="bi bi-arrow-right"></i></a></li>
-              <li><a href="index.php#faq"><i class="bi bi-question-circle"></i> Read the FAQ <i class="bi bi-arrow-right"></i></a></li>
+              <?php if ($requestsOn): ?><li><a href="request"><i class="bi bi-send"></i> Request a service <i class="bi bi-arrow-right"></i></a></li><?php endif; ?>
+              <li><a href="track"><i class="bi bi-search"></i> Track your request <i class="bi bi-arrow-right"></i></a></li>
+              <li><a href="services"><i class="bi bi-grid"></i> Browse all services <i class="bi bi-arrow-right"></i></a></li>
+              <li><a href="./#faq"><i class="bi bi-question-circle"></i> Read the FAQ <i class="bi bi-arrow-right"></i></a></li>
             </ul>
           </div>
           <div class="side-card reveal">

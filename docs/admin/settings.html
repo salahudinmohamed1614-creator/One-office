@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="../assets/css/admin.css?v=1795682772">
+<link rel="stylesheet" href="../assets/css/admin.css?v=1795953017">
 </head>
 <body class="admin">
 <div class="demo-banner" role="note"><i class="bi bi-info-circle"></i> Admin panel demo with sample data – saving changes works only in the full PHP version.</div>
@@ -65,7 +65,7 @@
     <div class="user"><div class="avatar-sm">DA</div><span>Demo Admin</span></div>
   </header>
   <div class="content">
-    <form method="post" class="form">
+    <form method="post" class="form" enctype="multipart/form-data">
         <section class="panel">
       <div class="panel-head"><h2>General</h2></div>
       <div class="form-grid">
@@ -85,6 +85,25 @@
                                         <label>About / introduction title<input type="text" name="about_title" value="One Office – Many Services" maxlength="150" ></label>
                                         <label class="full">About / introduction text<textarea name="about_text" rows="4" maxlength="2000">ONE OFFICE is a private company with a public-service purpose. We help citizens, businesses and organizations prepare, submit, follow up and collect the services they need from the institutions of the Government of Somalia.</textarea></label>
                                         <label class="full">Disclaimer (what ONE OFFICE is not)<textarea name="disclaimer" rows="4" maxlength="500">ONE OFFICE does not replace government institutions and does not make government decisions – we work as a professional service facilitator.</textarea></label>
+                        </div>
+    </section>
+      <section class="panel">
+      <div class="panel-head"><h2>Website images (JPG, PNG or WEBP, max 2 MB)</h2></div>
+      <div class="form-grid">
+                              <div class="full">
+              <label>Homepage main picture</label>
+              <div class="img-field">
+                <img src="../assets/img/hero.jpg?v=1795954646" alt="" class="thumb wide">
+                <input type="file" name="hero_image" accept="image/jpeg,image/png,image/webp">
+                <small class="muted">Now showing the default picture.</small>              </div>
+            </div>
+                                        <div class="full">
+              <label>About us picture</label>
+              <div class="img-field">
+                <img src="../assets/img/about.jpg?v=1795954646" alt="" class="thumb wide">
+                <input type="file" name="about_image" accept="image/jpeg,image/png,image/webp">
+                <small class="muted">Now showing the default picture.</small>              </div>
+            </div>
                         </div>
     </section>
       <section class="panel">

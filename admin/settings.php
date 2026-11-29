@@ -128,9 +128,9 @@ admin_header('Site settings', 'settings');
             <div class="full">
               <label><?= e($label) ?></label>
               <div class="img-field">
-                <img src="<?= e($v !== '' ? '../uploads/' . basename($v) : admin_asset_url('img/' . ($key === 'hero_image' ? 'hero.svg' : 'about.svg'))) ?>" alt="" class="thumb wide">
+                <img src="<?= e($v !== '' ? '../uploads/' . basename($v) : admin_asset_url('img/' . ($key === 'hero_image' ? 'hero.jpg' : 'about.jpg'))) ?>" alt="" class="thumb wide">
                 <input type="file" name="<?= e($key) ?>" accept="image/jpeg,image/png,image/webp">
-                <?php if ($v !== ''): ?><label class="check"><input type="checkbox" name="<?= e($key) ?>_remove" value="1"> Remove picture (use the default illustration)</label><?php else: ?><small class="muted">Now showing the default illustration.</small><?php endif; ?>
+                <?php if ($v !== ''): ?><label class="check"><input type="checkbox" name="<?= e($key) ?>_remove" value="1"> Remove picture (use the default picture)</label><?php else: ?><small class="muted">Now showing the default picture.</small><?php endif; ?>
               </div>
             </div>
           <?php elseif ($type === 'textarea'): ?>

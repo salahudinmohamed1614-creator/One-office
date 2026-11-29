@@ -60,9 +60,12 @@ foreach ($pages as $p) {
         exit(1);
     }
     // forms cannot post anywhere on GitHub Pages (do this before the link rewrite below)
-    $html = preg_replace('~action="(contact|request)\.php"~', 'action="#"', $html);
-    // page links: about.php -> about.html (keep ?query / #hash)
-    $html = preg_replace('~\b(index|about|services|request|track|contact)\.php\b~', '$1.html', $html);
+    $html = preg_replace('~action="(contact|request)"~', 'action="#"', $html);
+    // clean page links: about -> about.html, ./ -> index.html (keep ?query / #hash)
+    $html = preg_replace('~(href|action)="(about|services|request|track|contact)([?#"])~', '$1="$2.html$3', $html);
+    $html = preg_replace('~href="\./(#[^"]*)?"~', 'href="index.html$1"', $html);
+    // the Login button opens the admin demo
+    $html = str_replace('href="admin/"', 'href="admin/login.html"', $html);
     $html = preg_replace('~<input type="hidden" name="csrf" value="[^"]*">~', '', $html);
     // demo banner + demo script
     $html = preg_replace('~(<body[^>]*>)~', '$1' . "\n" . $banner, $html, 1);
@@ -113,10 +116,6 @@ $adminPage = str_replace(' class="active" aria-current="page"', ' class=""', $ad
 file_put_contents("$out/admin.html", $adminPage);
 echo "built docs/admin.html\n";
 
-// Every page: the footer "Admin login" link opens the admin demo (docs/admin/, sample data)
-foreach (glob("$out/*.html") as $file) {
-    file_put_contents($file, str_replace('href="admin/"', 'href="admin/login.html"', (string) file_get_contents($file)));
-}
 // Add an "Open the admin demo" button to the info page
 file_put_contents("$out/admin.html", str_replace(
     '<a href="' . $repo . '/tree/main/admin"',

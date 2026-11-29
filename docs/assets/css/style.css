@@ -588,3 +588,13 @@ a.contact-card:hover { transform: translateY(-4px); border-color: color-mix(in s
 @media (max-width: 600px) {
   .footer { padding-bottom: 88px; }
 }.hero-photo ~ .fc-3 { bottom: -3%; left: -2%; }
+.hero-photo img[src*="hero.jpg"] { object-position: center 88%; }
+
+/* Login link in the header */
+.nav-links a.nav-login { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; color: var(--brand-ink); }
+.nav-links a.nav-login i { font-size: 1.15rem; }
+@media (min-width: 921px) {
+  .nav-links a.nav-login { padding: .45rem .9rem; border: 1.5px solid var(--border); border-radius: 999px; }
+  .nav-links a.nav-login::after { display: none; }
+  .nav-links a.nav-login:hover { border-color: var(--brand-ink); }
+}
