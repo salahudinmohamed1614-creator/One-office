@@ -87,7 +87,7 @@ function site_header(string $title, string $active = '', string $description = '
       <?php foreach ($nav as $key => [$href, $label]): ?>
         <a href="<?= e($href) ?>" class="<?= $active === $key ? 'active' : '' ?>"<?= $active === $key ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
       <?php endforeach; ?>
-      <a href="admin/" class="nav-login" rel="nofollow"><i class="bi bi-person-circle"></i> Login</a>
+      <a href="admin/login" class="nav-login" rel="nofollow"><i class="bi bi-person-circle"></i> Login</a>
       <?php if ($requestsOn): ?>
         <a href="request" class="btn btn-accent btn-sm nav-cta"><i class="bi bi-send"></i> Request a Service</a>
       <?php endif; ?>

@@ -65,7 +65,7 @@ foreach ($pages as $p) {
     $html = preg_replace('~(href|action)="(about|services|request|track|contact)([?#"])~', '$1="$2.html$3', $html);
     $html = preg_replace('~href="\./(#[^"]*)?"~', 'href="index.html$1"', $html);
     // the Login button opens the admin demo
-    $html = str_replace('href="admin/"', 'href="admin/login.html"', $html);
+    $html = str_replace(['href="admin/login"', 'href="admin/"'], 'href="admin/login.html"', $html);
     $html = preg_replace('~<input type="hidden" name="csrf" value="[^"]*">~', '', $html);
     // demo banner + demo script
     $html = preg_replace('~(<body[^>]*>)~', '$1' . "\n" . $banner, $html, 1);
