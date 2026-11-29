@@ -25,6 +25,16 @@ function site_categories(): array
     return $cats;
 }
 
+/** Picture uploaded in Admin > Site settings, or the default illustration */
+function site_image(string $key, string $default): string
+{
+    $file = basename(setting($key));
+    if ($file !== '' && is_file(dirname(__DIR__) . '/uploads/' . $file)) {
+        return 'uploads/' . rawurlencode($file);
+    }
+    return asset('img/' . $default);
+}
+
 function site_header(string $title, string $active = '', string $description = ''): void
 {
     $siteName = setting('site_name', 'ONE OFFICE');
@@ -147,8 +157,7 @@ function site_footer(): void
       </ul>
     </div>
   </div>
-  <div class="container copyright">© <?= date('Y') ?> <?= e($siteName) ?> · <?= e(setting('slogan', 'One Office – Many Services')) ?>
-    · <a href="admin/" class="admin-link" rel="nofollow"><i class="bi bi-shield-lock"></i> Admin login</a></div>
+  <div class="container copyright">© <?= date('Y') ?> <?= e($siteName) ?> · <?= e(setting('slogan', 'One Office – Many Services')) ?></div>
 </footer>
 
 <?php if ($wa !== ''): ?>

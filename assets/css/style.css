@@ -370,8 +370,6 @@ a.contact-card:hover { transform: translateY(-4px); border-color: color-mix(in s
 .socials a:hover { background: var(--accent); }
 .copyright { border-top: 1px solid rgba(255,255,255,.08); margin-top: 2.5rem; padding-top: 1.5rem; text-align: center; font-size: .9rem; color: #93b2b5; }
 
-.admin-link { color: #93b2b5; white-space: nowrap; }
-.admin-link:hover { color: var(--accent); }
 
 .to-top, .wa-float {
   position: fixed; right: 20px; bottom: 20px; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; z-index: 40;
@@ -580,3 +578,13 @@ a.contact-card:hover { transform: translateY(-4px); border-color: color-mix(in s
   body { background: #fff; color: #000; }
   .track-result, .done-card { box-shadow: none; border: 1px solid #ccc; }
 }
+
+/* Pictures (default illustrations or photos uploaded in Admin > Site settings) */
+.hero-photo { width: 100%; max-width: 560px; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow-lg); background: #e3f1f2; }
+.hero-photo img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+.about-photo { grid-column: 1 / -1; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin-bottom: .5rem; }
+.about-photo img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.about-photo.solo { margin-bottom: 1.5rem; }
+@media (max-width: 600px) {
+  .footer { padding-bottom: 88px; }
+}.hero-photo ~ .fc-3 { bottom: -3%; left: -2%; }

@@ -2,8 +2,8 @@
 -- Contact details are placeholders: change them in Admin → Site settings.
 
 INSERT IGNORE INTO settings (skey, svalue) VALUES
-('phone', '+252 61 000 0000'),
-('whatsapp', ''),
+('phone', '+252 770981614'),
+('whatsapp', '+252 770981614'),
 ('email', 'info@oneoffice.so'),
 ('address', 'Mogadishu, Somalia'),
 ('hours', 'Sat – Thu: 8:00 AM – 5:00 PM'),

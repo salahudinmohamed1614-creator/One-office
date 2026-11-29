@@ -67,7 +67,7 @@ site_header('', 'home');
         </ul>
       </div>
       <div class="hero-visual reveal" aria-hidden="true">
-        <div class="hero-mark"><img src="<?= e(asset('img/logo-mark.png')) ?>" alt=""></div>
+        <div class="hero-photo"><img src="<?= e(site_image('hero_image', 'hero.svg')) ?>" alt="ONE OFFICE service center" width="600" height="480"></div>
         <div class="float-card fc-1"><i class="bi bi-bank"></i><div><b>Government Services</b><small>All in one place</small></div></div>
         <div class="float-card fc-2"><i class="bi bi-upc-scan"></i><div><b>One Tracking Number</b><small>Follow your request</small></div></div>
         <div class="float-card fc-3"><i class="bi bi-headset"></i><div><b>One Customer Service</b><small>One point of contact</small></div></div>
@@ -103,7 +103,8 @@ site_header('', 'home');
         <?php endif; ?>
         <a href="about.php" class="link-arrow">Learn more about us <i class="bi bi-arrow-right"></i></a>
       </div>
-      <div class="about-visual reveal" aria-hidden="true">
+      <div class="about-visual reveal">
+        <div class="about-photo"><img src="<?= e(site_image('about_image', 'about.svg')) ?>" alt="The ONE OFFICE team helping customers" width="600" height="400" loading="lazy"></div>
         <div class="tile t1"><i class="bi bi-people"></i><span>Citizens</span><small>Education, civil, passport</small></div>
         <div class="tile t2"><i class="bi bi-buildings"></i><span>Businesses</span><small>Registration, licenses, tax</small></div>
         <div class="tile t3"><i class="bi bi-globe-americas"></i><span>Diaspora</span><small>Served from anywhere</small></div>

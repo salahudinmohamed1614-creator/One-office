@@ -43,6 +43,7 @@ site_header('About us', 'about', setting('about_text'));
         <?php endif; ?>
       </div>
       <div class="reveal">
+        <div class="about-photo solo"><img src="<?= e(site_image('about_image', 'about.svg')) ?>" alt="The ONE OFFICE team helping customers" width="600" height="400" loading="lazy"></div>
         <div class="do-dont">
           <div class="do">
             <h3><i class="bi bi-check-circle-fill"></i> What we do</h3>
